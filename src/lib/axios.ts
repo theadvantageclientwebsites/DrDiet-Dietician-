@@ -1,7 +1,7 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { API_BASE_URL } from '@/config/constants'
 import { AUTH_STORE_KEY } from '@/store/authStore'
-
+import { DEV_FAKE_TOKEN } from '@/lib/devToken'
 // ─── Read token from the single zustand persist entry ─────────────────────────
 const getToken = (): string | null => {
   try {
@@ -44,7 +44,14 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      clearAuthAndRedirect()
+      // Skip the global logout redirect when using the dev fake token —
+      // dev quick-login interns/doctors/patients don't have a real backend
+      // token, so every API call will 401. We only want to auto-logout on
+      // real expired/invalid tokens in production.
+      const currentToken = getToken()
+      if (currentToken !== DEV_FAKE_TOKEN) {
+        clearAuthAndRedirect()
+      }
     }
     return Promise.reject(error)
   },

@@ -1,6 +1,16 @@
 import APICall from '@/lib/apiCall'
 import ENDPOINTS from '@/config/endpoints'
-import type { Intern, Course, Certificate, ApiResponse, PaginatedResponse } from '@/types'
+import type {
+  Intern, Certificate, ApiResponse, PaginatedResponse,
+  InternCoursesParams, InternCoursesPaginatedData,
+  EnrollInCourseResponse,
+  MyEnrollmentsParams, MyEnrollmentsPaginatedData,
+  CourseProgressDetail,
+  MarkLessonCompleteResponse,
+  SubmitFinalTestPayload, SubmitFinalTestResponse,
+  InternCertificationsParams, InternCertificationsPaginatedData, InternCertificationDetail,
+  InternEbooksParams, InternEbooksPaginatedData, InternEbookDetail,
+} from '@/types'
 
 export const internService = {
   getProfile: () =>
@@ -13,39 +23,61 @@ export const internService = {
 
   // ─── Courses ──────────────────────────────────────────────────────────────
 
-  getAvailableCourses: () =>
-    APICall<ApiResponse<Course[]>>('get', null, ENDPOINTS.COURSES.LIST)
-      .then((res) => res.data),
-
-  getCourseById: (id: string) =>
-    APICall<ApiResponse<Course>>('get', null, ENDPOINTS.COURSES.BY_ID(id))
+  getCourses: (params: InternCoursesParams = {}) =>
+    APICall<ApiResponse<InternCoursesPaginatedData>>('get', params, ENDPOINTS.INTERN.COURSES)
       .then((res) => res.data),
 
   enrollInCourse: (courseId: string) =>
-    APICall<ApiResponse<null>>('post', null, `${ENDPOINTS.COURSES.BY_ID(courseId)}/enroll`)
+    APICall<ApiResponse<EnrollInCourseResponse>>('post', null, ENDPOINTS.INTERN.COURSE_ENROLL(courseId))
       .then((res) => res.data),
 
-  markVideoComplete: (courseId: string, videoId: string) =>
-    APICall<ApiResponse<null>>(
-      'post',
-      null,
-      `${ENDPOINTS.COURSES.BY_ID(courseId)}/videos/${videoId}/complete`,
-    ).then((res) => res.data),
+  getMyEnrollments: (params: MyEnrollmentsParams = {}) =>
+    APICall<ApiResponse<MyEnrollmentsPaginatedData>>('get', params, ENDPOINTS.INTERN.MY_ENROLLMENTS)
+      .then((res) => res.data),
 
-  submitTest: (courseId: string, answers: Record<string, string>) =>
-    APICall<ApiResponse<{ passed: boolean; score: number }>>(
-      'post',
-      { answers },
-      `${ENDPOINTS.COURSES.BY_ID(courseId)}/test`,
-    ).then((res) => res.data),
+  getCourseProgress: (courseId: string) =>
+    APICall<ApiResponse<CourseProgressDetail>>('get', null, ENDPOINTS.INTERN.COURSE_PROGRESS(courseId))
+      .then((res) => res.data),
 
-  // ─── Certificates ─────────────────────────────────────────────────────────
+  markLessonComplete: (courseId: string, lessonId: string) =>
+    APICall<ApiResponse<MarkLessonCompleteResponse>>('patch', null, ENDPOINTS.INTERN.LESSON_COMPLETE(courseId, lessonId))
+      .then((res) => res.data),
 
+  submitFinalTest: (courseId: string, payload: SubmitFinalTestPayload) =>
+    APICall<ApiResponse<SubmitFinalTestResponse>>('patch', payload, ENDPOINTS.INTERN.FINAL_TEST(courseId))
+      .then((res) => res.data),
+
+  // ─── Certifications ───────────────────────────────────────────────────────
+
+  /** GET /intern/certifications — paginated list */
+  getCertifications: (params: InternCertificationsParams = {}) =>
+    APICall<ApiResponse<InternCertificationsPaginatedData>>('get', params, ENDPOINTS.INTERN.CERTIFICATIONS)
+      .then((res) => res.data),
+
+  /** GET /intern/certifications/:id — full detail for certificate render */
+  getCertificationById: (id: string) =>
+    APICall<ApiResponse<InternCertificationDetail>>('get', null, ENDPOINTS.INTERN.CERTIFICATION_BY_ID(id))
+      .then((res) => res.data),
+
+  // ─── Ebooks ───────────────────────────────────────────────────────────────
+
+  /** GET /intern/ebooks — paginated, filterable */
+  getEbooks: (params: InternEbooksParams = {}) =>
+    APICall<ApiResponse<InternEbooksPaginatedData>>('get', params, ENDPOINTS.INTERN.EBOOKS)
+      .then((res) => res.data),
+
+  /** GET /intern/ebooks/:id — includes fileUrl for free access */
+  getEbookById: (id: string) =>
+    APICall<ApiResponse<InternEbookDetail>>('get', null, ENDPOINTS.INTERN.EBOOK_BY_ID(id))
+      .then((res) => res.data),
+
+  // ─── Legacy — kept for InternDashboard cert count ─────────────────────────
+  /** @deprecated use getCertifications() — this returns the old flat array shape */
   getCertificates: () =>
     APICall<ApiResponse<Certificate[]>>('get', null, ENDPOINTS.INTERN.CERTIFICATIONS)
       .then((res) => res.data),
 
-  // ─── Admin — manage interns ────────────────────────────────────────────────
+  // ─── Admin ────────────────────────────────────────────────────────────────
 
   getAll: (params?: { page?: number; limit?: number; search?: string }) =>
     APICall<PaginatedResponse<Intern>>('get', params ?? null, ENDPOINTS.ADMIN.INTERNS_LIST)

@@ -1,14 +1,3 @@
-/**
- * endpoints.ts
- * ─────────────────────────────────────────────────────────────────────────────
- * Single source of truth for every API endpoint in the application.
- * Import `ENDPOINTS` wherever you need a path — never hardcode strings.
- *
- * Convention:
- *  • Static paths   → plain string
- *  • Dynamic paths  → arrow function that accepts the required param(s)
- */
-
 const ENDPOINTS = {
   // ─── Auth ──────────────────────────────────────────────────────────────────
   AUTH: {
@@ -111,9 +100,17 @@ const ENDPOINTS = {
 
   // ─── Intern ────────────────────────────────────────────────────────────────
   INTERN: {
-    PROFILE:          '/intern/profile',
-    CERTIFICATIONS:   '/intern/certifications',
-    EBOOKS:           '/intern/ebooks',
+    PROFILE:              '/intern/profile',
+    CERTIFICATIONS:       '/intern/certifications',
+    CERTIFICATION_BY_ID:  (id: string) => `/intern/certifications/${id}`,
+    EBOOKS:               '/intern/ebooks',
+    EBOOK_BY_ID:          (id: string) => `/intern/ebooks/${id}`,
+    COURSES:              '/intern/courses',
+    COURSE_ENROLL:        (courseId: string) => `/intern/courses/${courseId}/enroll`,
+    MY_ENROLLMENTS:       '/intern/courses/my-enrollments',
+    COURSE_PROGRESS:      (courseId: string) => `/intern/courses/${courseId}/progress`,
+    LESSON_COMPLETE:      (courseId: string, lessonId: string) => `/intern/courses/${courseId}/lessons/${lessonId}/complete`,
+    FINAL_TEST:           (courseId: string) => `/intern/courses/${courseId}/final-test`,
   },
 
   // ─── Admin ─────────────────────────────────────────────────────────────────

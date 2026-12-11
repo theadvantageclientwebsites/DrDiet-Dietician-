@@ -362,6 +362,180 @@ export interface CourseVideo {
   order: number
 }
 
+// ─── Intern Course (GET /intern/courses) ──────────────────────────────────────
+export type InternEnrollmentStatus = 'ENROLLED' | 'IN_PROGRESS' | 'COMPLETED' | 'FAILED'
+
+export interface InternCourse {
+  id:               string
+  title:            string
+  description:      string
+  thumbnailUrl:     string | null
+  category:         string
+  instructor:       string
+  duration:         string        // e.g. "4 weeks"
+  minSemester:      number
+  minYear:          number
+  hasFinalTest:     boolean
+  isActive:         boolean
+  totalLessons:     number
+  createdAt:        string
+  updatedAt:        string
+  _count: {
+    lessons:        number
+    enrollments:    number
+  }
+  // per-intern fields merged by backend
+  isEnrolled:       boolean
+  enrollmentStatus: InternEnrollmentStatus | null
+  progress:         number        // 0–100
+  isEligible:       boolean
+}
+
+export interface InternCoursesParams {
+  search?:   string
+  category?: string
+  page?:     number
+  limit?:    number
+}
+
+export interface InternCoursesPagination {
+  page:       number
+  limit:      number
+  totalItems: number
+  totalPages: number
+}
+
+export interface InternCoursesPaginatedData {
+  items:      InternCourse[]
+  pagination: InternCoursesPagination
+}
+
+// ─── Enroll in a Course (POST /intern/courses/:courseId/enroll) ───────────────
+export interface EnrollmentLessonProgress {
+  id:          string
+  lessonId:    string
+  isCompleted: boolean
+  completedAt: string | null
+}
+
+export interface EnrollInCourseResponse {
+  id:             string
+  internId:       string
+  courseId:       string
+  status:         InternEnrollmentStatus
+  progress:       number
+  enrolledAt:     string
+  updatedAt:      string
+  course: {
+    id:           string
+    title:        string
+    totalLessons: number
+  }
+  lessonProgress: EnrollmentLessonProgress[]
+}
+
+// ─── My Enrollments (GET /intern/courses/my-enrollments) ─────────────────────
+export interface EnrollmentLesson {
+  id:          string
+  title:       string
+  order:       number
+  durationMin: number
+}
+
+export interface MyEnrollmentLessonProgress {
+  lessonId:    string
+  isCompleted: boolean
+  completedAt: string | null
+}
+
+export interface MyEnrollmentCourse {
+  id:          string
+  title:       string
+  description: string
+  category:    string
+  instructor:  string
+  duration:    string
+  hasFinalTest:boolean
+  totalLessons:number
+  lessons:     EnrollmentLesson[]
+}
+
+export interface MyEnrollment {
+  id:             string
+  status:         InternEnrollmentStatus
+  progress:       number
+  enrolledAt:     string
+  completedAt:    string | null
+  updatedAt:      string
+  course:         MyEnrollmentCourse
+  lessonProgress: MyEnrollmentLessonProgress[]
+}
+
+export interface MyEnrollmentsParams {
+  status?: InternEnrollmentStatus | ''
+  page?:   number
+  limit?:  number
+}
+
+export interface MyEnrollmentsPagination {
+  page:       number
+  limit:      number
+  totalItems: number
+  totalPages: number
+}
+
+export interface MyEnrollmentsPaginatedData {
+  items:      MyEnrollment[]
+  pagination: MyEnrollmentsPagination
+}
+
+// ─── Course Detail with Progress (GET /intern/courses/:courseId/progress) ─────
+export interface CourseProgressLesson {
+  id:          string
+  title:       string
+  content:     string
+  videoUrl:    string | null
+  fileUrl:     string | null
+  order:       number
+  durationMin: number
+  isCompleted: boolean
+  completedAt: string | null
+}
+
+export interface MarkLessonCompleteResponse {
+  lessonId:    string
+  isCompleted: boolean
+  progress:    number
+  status:      InternEnrollmentStatus
+}
+
+export interface SubmitFinalTestPayload {
+  passed: boolean
+}
+
+export interface SubmitFinalTestResponse {
+  courseId:    string
+  passed:      boolean
+  status:      InternEnrollmentStatus
+  completedAt: string | null
+}
+
+export interface CourseProgressDetail {
+  id:           string
+  status:       InternEnrollmentStatus
+  progress:     number
+  enrolledAt:   string
+  completedAt:  string | null
+  course: {
+    id:           string
+    title:        string
+    description:  string
+    hasFinalTest: boolean
+    totalLessons: number
+    lessons:      CourseProgressLesson[]
+  }
+}
+
 export interface Certificate {
   id: string
   internId: string
@@ -369,6 +543,89 @@ export interface Certificate {
   courseName: string
   issuedAt: string
   fileUrl: string
+}
+
+// ─── Intern Certifications (GET /intern/certifications) ───────────────────────
+export interface InternCertificationCourse {
+  id:           string
+  title:        string
+  category:     string
+  instructor:   string
+  thumbnailUrl: string | null
+  duration?:    string
+}
+
+export interface InternCertification {
+  id:             string
+  issuedAt:       string
+  internName:     string | null
+  universityName: string | null
+  completedAt:    string | null
+  course:         InternCertificationCourse
+}
+
+export interface InternCertificationDetail extends InternCertification {
+  specialization: string | null
+  semester:       number | null
+  enrolledAt:     string | null
+}
+
+export interface InternCertificationsPagination {
+  page:       number
+  limit:      number
+  totalItems: number
+  totalPages: number
+}
+
+export interface InternCertificationsPaginatedData {
+  items:      InternCertification[]
+  pagination: InternCertificationsPagination
+}
+
+export interface InternCertificationsParams {
+  page?:  number
+  limit?: number
+}
+
+// ─── Intern Ebooks (GET /intern/ebooks) ───────────────────────────────────────
+export interface InternEbook {
+  id:           string
+  title:        string
+  category:     string
+  price:        number
+  description:  string
+  thumbnailUrl: string | null
+  previewUrl:   string | null
+  author:       string | null
+  pageCount:    number | null
+  language:     string | null
+  isFree:       boolean
+  totalSales:   number
+}
+
+export interface InternEbookDetail extends InternEbook {
+  fileUrl: string | null
+}
+
+export interface InternEbooksPagination {
+  page:       number
+  limit:      number
+  totalItems: number
+  totalPages: number
+}
+
+export interface InternEbooksPaginatedData {
+  items:      InternEbook[]
+  pagination: InternEbooksPagination
+}
+
+export interface InternEbooksParams {
+  search?:   string
+  category?: string
+  isFree?:   boolean
+  language?: string
+  page?:     number
+  limit?:    number
 }
 
 // ─── Notification ─────────────────────────────────────────────────────────────

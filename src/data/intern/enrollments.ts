@@ -1,0 +1,96 @@
+import type { MyEnrollment } from '@/types'
+
+const dummyEnrollments: MyEnrollment[] = [
+  {
+    id:          'enroll-001',
+    status:      'IN_PROGRESS',
+    progress:    100,
+    enrolledAt:  '2024-01-15T09:00:00.000Z',
+    completedAt: null,
+    updatedAt:   '2024-03-10T14:00:00.000Z',
+    course: {
+      id:          'course-001',
+      title:       'Foundations of Clinical Nutrition',
+      description: 'A comprehensive introduction to macronutrients, micronutrients, and their role in clinical health management.',
+      category:    'Nutrition',
+      instructor:  'Dr. Anita Mehra',
+      duration:    '4 weeks',
+      hasFinalTest:true,
+      totalLessons:4,
+      lessons: [
+        { id: 'l-001-1', title: 'Macronutrients & Energy Balance',      order: 1, durationMin: 18 },
+        { id: 'l-001-2', title: 'Micronutrients — Vitamins & Minerals', order: 2, durationMin: 22 },
+        { id: 'l-001-3', title: 'Dietary Reference Intakes (DRIs)',     order: 3, durationMin: 15 },
+        { id: 'l-001-4', title: 'Patient Dietary Assessment Tools',     order: 4, durationMin: 25 },
+      ],
+    },
+    lessonProgress: [
+      { lessonId: 'l-001-1', isCompleted: true,  completedAt: '2024-01-16T10:00:00.000Z' },
+      { lessonId: 'l-001-2', isCompleted: true,  completedAt: '2024-01-18T11:00:00.000Z' },
+      { lessonId: 'l-001-3', isCompleted: true,  completedAt: '2024-01-20T09:30:00.000Z' },
+      { lessonId: 'l-001-4', isCompleted: true,  completedAt: '2024-01-22T14:00:00.000Z' },
+    ],
+  },
+  {
+    id:          'enroll-002',
+    status:      'IN_PROGRESS',
+    progress:    60,
+    enrolledAt:  '2024-02-10T09:00:00.000Z',
+    completedAt: null,
+    updatedAt:   '2024-03-15T16:00:00.000Z',
+    course: {
+      id:          'course-002',
+      title:       'Therapeutic Diets in Chronic Disease',
+      description: 'Medical nutrition therapy for diabetes, cardiovascular disease, obesity, renal disease, and thyroid disorders.',
+      category:    'Clinical Dietetics',
+      instructor:  'Dr. Ramesh Sood',
+      duration:    '6 weeks',
+      hasFinalTest:true,
+      totalLessons:5,
+      lessons: [
+        { id: 'l-002-1', title: 'Diabetic Diet Planning',           order: 1, durationMin: 28 },
+        { id: 'l-002-2', title: 'Cardiac & Hypertension Nutrition', order: 2, durationMin: 24 },
+        { id: 'l-002-3', title: 'Renal Diet Essentials',            order: 3, durationMin: 22 },
+        { id: 'l-002-4', title: 'Thyroid Disorders & Diet',         order: 4, durationMin: 18 },
+        { id: 'l-002-5', title: 'Obesity Management Protocol',      order: 5, durationMin: 30 },
+      ],
+    },
+    lessonProgress: [
+      { lessonId: 'l-002-1', isCompleted: true,  completedAt: '2024-02-12T10:00:00.000Z' },
+      { lessonId: 'l-002-2', isCompleted: true,  completedAt: '2024-02-16T11:00:00.000Z' },
+      { lessonId: 'l-002-3', isCompleted: true,  completedAt: '2024-02-20T09:30:00.000Z' },
+      { lessonId: 'l-002-4', isCompleted: false, completedAt: null },
+      { lessonId: 'l-002-5', isCompleted: false, completedAt: null },
+    ],
+  },
+  {
+    id:          'enroll-003',
+    status:      'ENROLLED',
+    progress:    0,
+    enrolledAt:  '2024-03-01T09:00:00.000Z',
+    completedAt: null,
+    updatedAt:   '2024-03-01T09:00:00.000Z',
+    course: {
+      id:          'course-006',
+      title:       'Clinical Communication & Counselling',
+      description: 'Patient-centred communication techniques, motivational interviewing, and behaviour change models.',
+      category:    'Communication',
+      instructor:  'Dr. Meena Joshi',
+      duration:    '3 weeks',
+      hasFinalTest:false,
+      totalLessons:3,
+      lessons: [
+        { id: 'l-006-1', title: 'Foundations of Health Counselling', order: 1, durationMin: 20 },
+        { id: 'l-006-2', title: 'Motivational Interviewing',         order: 2, durationMin: 18 },
+        { id: 'l-006-3', title: 'Documentation & SOAP Notes',        order: 3, durationMin: 12 },
+      ],
+    },
+    lessonProgress: [
+      { lessonId: 'l-006-1', isCompleted: false, completedAt: null },
+      { lessonId: 'l-006-2', isCompleted: false, completedAt: null },
+      { lessonId: 'l-006-3', isCompleted: false, completedAt: null },
+    ],
+  },
+]
+
+export default dummyEnrollments
