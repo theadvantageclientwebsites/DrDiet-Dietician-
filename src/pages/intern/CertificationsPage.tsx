@@ -17,9 +17,9 @@
  */
 import { useState } from 'react'
 import {
-  Award, Calendar, User, BookOpen,
+  Award, Calendar, User,
   AlertTriangle, RefreshCw, ChevronLeft, ChevronRight,
-  X, Download, GraduationCap, CheckCircle,
+  X, GraduationCap, CheckCircle,
 } from 'lucide-react'
 import { useInternCertifications, useInternCertificationDetail, CERTS_LIMIT } from '@/hooks/useInternCertifications'
 import { isDevToken } from '@/lib/devToken'

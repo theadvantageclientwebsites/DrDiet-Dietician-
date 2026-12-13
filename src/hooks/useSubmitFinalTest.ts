@@ -46,7 +46,7 @@ export function useSubmitFinalTest(
     },
 
     onSuccess: (res) => {
-      const { passed, status } = res.data
+      const { passed } = res.data
 
       toast({
         variant:     passed ? 'success' : 'error',
